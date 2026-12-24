@@ -36,51 +36,89 @@ body {
     overflow-x: hidden;
 }
 
-/* 2. NAVIGATION BAR */
+
+/* 2. PREMIUM NAVIGATION BAR */
 
 header {
-    position: relative;
-    z-index: 10;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(7, 11, 20, 0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(0, 153, 255, 0.18);
 }
 
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 27px 9%;
-    border-bottom: 1px solid var(--border);
-    background: rgba(7,11,20,0.9);
+    padding: 18px 9%;
+    min-height: 85px;
+    background: transparent;
 }
 
+/* LOGO */
 .logo {
-    font-size: 27px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    color: var(--white);
+    display: flex;
+    align-items: center;
     text-decoration: none;
+    transition: 0.3s ease;
 }
 
-.logo span {
-    color: var(--blue);
+.logo img {
+    width: 155px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    transition: 0.3s ease;
 }
 
+.logo:hover img {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 8px rgba(0, 153, 255, 0.5));
+}
+
+/* NAVIGATION LINKS */
 .nav-links {
     display: flex;
     align-items: center;
     gap: 35px;
     list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
 .nav-links a {
+    position: relative;
     color: #b5c0d0;
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
+    letter-spacing: 0.5px;
     text-decoration: none;
-    transition: 0.3s ease;
+    transition: all 0.3s ease;
+    padding: 10px 0;
+}
+
+/* BLUE HOVER EFFECT */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    width: 0;
+    height: 2px;
+    background: var(--blue-light);
+    box-shadow: 0 0 10px var(--blue);
+    transition: width 0.3s ease;
 }
 
 .nav-links a:hover {
-    color: var(--blue-light);
+    color: #ffffff;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
 }
 
 /* 3. HERO SECTION */
@@ -154,46 +192,39 @@ header {
     margin-bottom: 40px;
 }
 
-/* 4. EXECUTIVE BUTTON */
+
+/* PREMIUM EXECUTIVE BUTTON */
 
 .primary-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     padding: 17px 34px;
-    background: linear-gradient(
-        135deg,
-        #398bff,
-        #1764d5
-    );
-    color: white;
+    background: linear-gradient(135deg, #398bff, #1764d5);
+    color: #ffffff;
     font-size: 14px;
     font-weight: 700;
+    letter-spacing: 0.5px;
     text-decoration: none;
-    border-radius: 5px;
-    box-shadow: 0 8px 35px rgba(35,113,240,0.25);
-    transition: 0.3s ease;
+    border: 1px solid rgba(100, 170, 255, 0.35);
+    border-radius: 6px;
+    box-shadow: 0 8px 30px rgba(35, 113, 240, 0.25);
+    transition: all 0.35s ease;
+    cursor: pointer;
 }
 
 .primary-button:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 45px rgba(35,113,240,0.4);
+    transform: translateY(-5px);
+    background: linear-gradient(135deg, #55a1ff, #2478ed);
+    box-shadow:
+        0 12px 35px rgba(35, 113, 240, 0.45),
+        0 0 20px rgba(35, 113, 240, 0.25);
 }
 
-/* 5. FOOTER */
-
-footer {
-    padding: 28px 8%;
-    text-align: center;
-    border-top: 1px solid var(--border);
-    background: #090e19;
+.primary-button:active {
+    transform: translateY(-1px);
 }
 
-footer p {
-    color: #7f8ca1;
-    font-size: 12px;
-    letter-spacing: 0.5px;
-}
 
 /* 6. RESPONSIVE DESIGN */
 
@@ -234,33 +265,55 @@ footer p {
 /* 7. WELCOME SECTION */
 
 .welcome-section {
-    padding: 110px 12%;
+    position: relative;
+    padding: 130px 12%;
     text-align: center;
-    background: linear-gradient(
-        180deg,
-        #0b1220,
-        #101b2e
-    );
-    border-top: 1px solid var(--border);
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(57, 139, 255, 0.16),
+            transparent 65%
+        ),
+        linear-gradient(
+            180deg,
+            #0b1220,
+            #101b2e
+        );
+
+    border-top: 1px solid rgba(57, 139, 255, 0.2);
 }
 
 .welcome-section h2 {
-    font-size: clamp(30px, 4vw, 48px);
+    max-width: 850px;
+    margin: 0 auto 28px;
+    font-size: clamp(34px, 4.5vw, 54px);
     font-weight: 800;
-    letter-spacing: -1.5px;
-    margin-bottom: 25px;
+    line-height: 1.15;
+    letter-spacing: -2px;
+    color: #ffffff;
+    text-shadow: 0 5px 25px rgba(57, 139, 255, 0.15);
 }
 
 .welcome-section > p:not(.eyebrow) {
-    max-width: 750px;
-    margin: 0 auto 35px;
-    color: var(--muted);
-    font-size: 15px;
+    max-width: 760px;
+    margin: 0 auto 40px;
+    color: #a8b6ca;
+    font-size: 16px;
+    font-weight: 400;
     line-height: 2;
+    letter-spacing: 0.25px;
 }
 
 .welcome-section .eyebrow {
-    margin-bottom: 22px;
+    display: inline-block;
+    color: #70b5ff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
 }
 
 .welcome-section .primary-button {
@@ -271,15 +324,25 @@ footer p {
 /* 8. TECHNOLOGY SHOWCASE */
 
 .technology-section {
-    padding: 110px 9%;
+    padding: 120px 9%;
     text-align: center;
-    background: var(--bg);
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(57, 139, 255, 0.08),
+            transparent 55%
+        ),
+        var(--bg);
 }
 
 .technology-section h2 {
-    font-size: clamp(30px, 4vw, 48px);
+    font-size: clamp(34px, 4.5vw, 54px);
     font-weight: 800;
-    margin-bottom: 20px;
+    line-height: 1.15;
+    letter-spacing: -1.8px;
+    color: #ffffff;
+    margin-bottom: 22px;
+    text-shadow: 0 5px 25px rgba(57, 139, 255, 0.12);
 }
 
 .section-description {
@@ -297,36 +360,56 @@ footer p {
 }
 
 .technology-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
+    position: relative;
+    background: linear-gradient(145deg, #142238, #0c1422);
+    border: 1px solid rgba(57, 139, 255, 0.16);
+    border-radius: 16px;
     overflow: hidden;
-    transition: 0.3s ease;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
 .technology-card:hover {
-    transform: translateY(-8px);
-    border-color: var(--blue);
-    box-shadow: 0 15px 40px rgba(57,139,255,0.12);
+    transform: translateY(-12px);
+    border-color: rgba(57, 139, 255, 0.65);
+    box-shadow: 0 20px 45px rgba(0, 100, 255, 0.16);
 }
 
 .technology-card img {
     width: 100%;
-    height: 220px;
+    height: 240px;
     object-fit: cover;
     display: block;
+    transition: transform 0.6s ease;
+    filter: brightness(0.85) saturate(1.15);
+}
+
+.technology-card:hover img {
+    transform: scale(1.08);
+    filter: brightness(1) saturate(1.25);
 }
 
 .technology-card h3 {
-    padding: 22px 22px 10px;
-    font-size: 18px;
+    padding: 25px 22px 10px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.4px;
+    line-height: 1.3;
+    transition: color 0.3s ease;
+}
+
+.technology-card:hover h3 {
+    color: #70b5ff;
 }
 
 .technology-card p {
-    padding: 0 22px 25px;
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.7;
+    padding: 0 22px 28px;
+    color: #a8b6ca;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.8;
+    letter-spacing: 0.2px;
 }
 
 /* Responsive Technology Cards */
@@ -345,10 +428,16 @@ footer p {
 /* 9. COMPANY HIGHLIGHTS */
 
 .highlights-section {
-    padding: 110px 9%;
+    padding: 125px 9%;
     text-align: center;
-    background: #0b1220;
-    border-top: 1px solid var(--border);
+    background:
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(57, 139, 255, 0.09),
+            transparent 60%
+        ),
+        #0b1220;
+    border-top: 1px solid rgba(57, 139, 255, 0.15);
 }
 
 .highlights-section h2 {
@@ -365,33 +454,58 @@ footer p {
 }
 
 .highlight-card {
-    padding: 38px 30px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    transition: 0.3s ease;
+    position: relative;
+    padding: 42px 32px;
+    background: linear-gradient(145deg, #142238, #0c1422);
+    border: 1px solid rgba(57, 139, 255, 0.16);
+    border-radius: 16px;
+    transition: all 0.4s ease;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
 .highlight-card:hover {
-    transform: translateY(-7px);
-    border-color: var(--blue);
+    transform: translateY(-10px);
+    border-color: rgba(57, 139, 255, 0.6);
+    box-shadow: 0 18px 40px rgba(0, 100, 255, 0.15);
 }
 
 .highlight-card h3 {
-    color: var(--blue-light);
-    font-size: 32px;
+    display: inline-block;
+    color: #70b5ff;
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -1px;
     margin-bottom: 25px;
+    text-shadow: 0 0 22px rgba(57, 139, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.highlight-card:hover h3 {
+    color: #ffffff;
+    transform: scale(1.08);
 }
 
 .highlight-card h4 {
-    font-size: 19px;
-    margin-bottom: 14px;
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    line-height: 1.4;
+    margin-bottom: 16px;
+    transition: color 0.3s ease;
+}
+
+.highlight-card:hover h4 {
+    color: #70b5ff;
 }
 
 .highlight-card p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.8;
+    color: #a8b6ca;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.9;
+    letter-spacing: 0.2px;
 }
 
 /* Responsive Highlights */
@@ -446,33 +560,51 @@ footer p {
 /* 11. ABOUT PAGE HERO */
 
 .about-hero {
-    padding: 110px 10%;
+    position: relative;
+    padding: 140px 10% 130px;
     text-align: center;
-    background: radial-gradient(
-        ellipse at center,
-        rgba(57,139,255,0.16),
-        transparent 70%
-    );
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(57, 139, 255, 0.20),
+            transparent 70%
+        ),
+        linear-gradient(
+            180deg,
+            #0b1424,
+            #070b14
+        );
 }
 
 .about-hero h1 {
-    max-width: 1000px;
-    margin: 0 auto 25px;
-    font-size: clamp(38px, 5.5vw, 68px);
-    line-height: 1.2;
-    font-weight: 800;
+    max-width: 1050px;
+    margin: 0 auto 30px;
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.1;
+    font-weight: 850;
+    letter-spacing: -2.5px;
+    color: #ffffff;
+    text-shadow: 0 5px 30px rgba(57, 139, 255, 0.12);
 }
 
 .about-hero h1 span {
     display: block;
-    color: var(--blue-light);
+    background: linear-gradient(90deg, #398bff, #70b5ff, #a5d4ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .about-hero > p:not(.eyebrow) {
-    max-width: 650px;
+    max-width: 700px;
     margin: 0 auto;
-    color: var(--muted);
-    line-height: 1.9;
+    color: #a8b6ca;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 2;
+    letter-spacing: 0.3px;
 }
 
 /* 12. COMPANY INTRODUCTION */
@@ -482,47 +614,83 @@ footer p {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: 65px;
-    padding: 100px 9%;
+    gap: 75px;
+    padding: 120px 9%;
+}
+
+.about-intro {
+    background:
+        radial-gradient(
+            ellipse at 85% 50%,
+            rgba(57, 139, 255, 0.08),
+            transparent 55%
+        ),
+        #070b14;
 }
 
 .about-text h2,
 .about-tech-text h2 {
-    font-size: clamp(30px, 3.5vw, 43px);
-    line-height: 1.25;
-    margin-bottom: 25px;
+    font-size: clamp(34px, 4vw, 50px);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -1.8px;
+    color: #ffffff;
+    margin-bottom: 30px;
+    text-shadow: 0 5px 25px rgba(57, 139, 255, 0.12);
 }
 
 .about-text > p:not(.eyebrow),
 .about-tech-text > p:not(.eyebrow) {
-    color: var(--muted);
-    font-size: 14px;
+    color: #a8b6ca;
+    font-size: 15px;
+    font-weight: 400;
     line-height: 2;
-    margin-bottom: 18px;
+    letter-spacing: 0.25px;
+    margin-bottom: 22px;
 }
 
 .about-image img,
 .about-tech-image img {
     width: 100%;
-    height: 390px;
+    height: 420px;
     object-fit: cover;
-    border-radius: 12px;
-    border: 1px solid var(--border);
+    border-radius: 16px;
+    border: 1px solid rgba(57, 139, 255, 0.3);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    transition: all 0.4s ease;
+}
+
+.about-image img:hover,
+.about-tech-image img:hover {
+    transform: scale(1.025);
+    border-color: rgba(57, 139, 255, 0.7);
+    box-shadow: 0 25px 55px rgba(0, 100, 255, 0.16);
 }
 
 /* 13. PURPOSE AND OBJECTIVES */
 
 .purpose-section {
-    padding: 100px 9%;
+    padding: 125px 9%;
     text-align: center;
-    background: #0b1220;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(57, 139, 255, 0.12),
+            transparent 65%
+        ),
+        #0b1220;
+    border-top: 1px solid rgba(57, 139, 255, 0.2);
+    border-bottom: 1px solid rgba(57, 139, 255, 0.2);
 }
 
 .purpose-section h2 {
-    font-size: clamp(32px, 4vw, 46px);
-    margin-bottom: 20px;
+    font-size: clamp(34px, 4.5vw, 54px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.8px;
+    color: #ffffff;
+    margin-bottom: 22px;
+    text-shadow: 0 5px 25px rgba(57, 139, 255, 0.15);
 }
 
 .purpose-description {
@@ -540,28 +708,36 @@ footer p {
 }
 
 .purpose-card {
-    padding: 35px 28px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    transition: 0.3s ease;
+    position: relative;
+    padding: 42px 32px;
+    min-height: 220px;
+    background: linear-gradient(145deg, #142238, #0c1422);
+    border: 1px solid rgba(57, 139, 255, 0.18);
+    border-radius: 16px;
+    transition: all 0.4s ease;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
 .purpose-card:hover {
-    transform: translateY(-7px);
-    border-color: var(--blue);
+    transform: translateY(-10px);
+    border-color: rgba(57, 139, 255, 0.65);
+    box-shadow: 0 18px 40px rgba(0, 100, 255, 0.15);
 }
 
 .purpose-card h3 {
-    color: var(--blue-light);
-    font-size: 20px;
-    margin-bottom: 18px;
+    color: #70b5ff;
+    font-size: 22px;
+    font-weight: 750;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
 }
 
 .purpose-card p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.9;
+    color: #a8b6ca;
+    font-size: 14px;
+    line-height: 2;
+    letter-spacing: 0.2px;
 }
 
 /* 14. ABOUT PAGE RESPONSIVE */
@@ -593,90 +769,111 @@ footer p {
 /* 15. SERVICES PAGE HERO */
 
 .services-hero {
-    padding: 110px 10%;
+    position: relative;
+    padding: 140px 10% 130px;
     text-align: center;
-    background: radial-gradient(
-        ellipse at center,
-        rgba(57,139,255,0.17),
-        transparent 70%
-    );
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(57, 139, 255, 0.20),
+            transparent 70%
+        ),
+        linear-gradient(180deg, #0b1424, #070b14);
 }
 
 .services-hero h1 {
-    max-width: 950px;
-    margin: 0 auto 25px;
-    font-size: clamp(40px, 5.5vw, 68px);
-    line-height: 1.2;
-    font-weight: 800;
+    max-width: 1000px;
+    margin: 0 auto 30px;
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.1;
+    font-weight: 850;
+    letter-spacing: -2.5px;
+    color: #ffffff;
 }
 
 .services-hero h1 span {
     display: block;
-    color: var(--blue-light);
+    background: linear-gradient(90deg, #398bff, #70b5ff, #a5d4ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .services-hero > p:not(.eyebrow) {
-    max-width: 650px;
+    max-width: 700px;
     margin: 0 auto;
-    color: var(--muted);
-    line-height: 1.9;
+    color: #a8b6ca;
+    font-size: 17px;
+    line-height: 2;
+    letter-spacing: 0.3px;
 }
 
 /* 16. SERVICES GRID */
 
 .services-section {
-    padding: 100px 9%;
+    padding: 125px 9%;
     text-align: center;
+    background: #080e19;
 }
 
 .services-section h2 {
-    font-size: clamp(30px, 4vw, 46px);
-    margin-bottom: 55px;
+    font-size: clamp(34px, 4.5vw, 54px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.8px;
+    color: #ffffff;
+    margin-bottom: 60px;
 }
 
 .services-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+    gap: 28px;
     text-align: left;
 }
 
 .service-card {
     position: relative;
-    padding: 38px 30px;
-    min-height: 245px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    transition: 0.3s ease;
+    padding: 42px 32px;
+    min-height: 260px;
+    background: linear-gradient(145deg, #142238, #0c1422);
+    border: 1px solid rgba(57, 139, 255, 0.18);
+    border-radius: 16px;
+    transition: all 0.4s ease;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
 .service-card:hover {
-    transform: translateY(-8px);
-    border-color: var(--blue);
-    box-shadow: 0 15px 35px rgba(57,139,255,0.12);
+    transform: translateY(-10px);
+    border-color: rgba(57, 139, 255, 0.65);
+    box-shadow: 0 18px 40px rgba(0, 100, 255, 0.15);
 }
 
 .service-number {
     display: inline-block;
-    color: var(--blue-light);
+    color: #70b5ff;
     font-size: 13px;
     font-weight: 800;
-    letter-spacing: 2px;
-    margin-bottom: 28px;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
 }
 
 .service-card h3 {
-    font-size: 19px;
-    margin-bottom: 16px;
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 750;
+    margin-bottom: 18px;
+    letter-spacing: -0.5px;
 }
 
 .service-card p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.9;
+    color: #a8b6ca;
+    font-size: 14px;
+    line-height: 2;
+    letter-spacing: 0.2px;
 }
-
 /* 17. SERVICES CLOSING BANNER */
 
 .services-banner {
@@ -1012,4 +1209,314 @@ footer p {
         padding: 25px;
     }
 
+}
+
+
+/* NEXORA Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo img {
+    width: 150px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+
+/* PREMIUM NEXORA FOOTER */
+
+.main-footer {
+    background: linear-gradient(135deg, #080d18, #101d32);
+    border-top: 1px solid rgba(35, 139, 255, 0.3);
+    padding: 65px 9% 20px;
+    color: #b5c0d0;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    max-width: 1200px;
+    margin: auto;
+    padding-bottom: 45px;
+}
+
+.footer-brand img {
+    width: 190px;
+    height: auto;
+    display: block;
+    margin-bottom: 18px;
+}
+
+.footer-brand > p:first-of-type {
+    color: #398bff;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.brand-description {
+    color: #8e9bb0;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 340px;
+}
+
+.footer-links h3 {
+    color: #ffffff;
+    font-size: 16px;
+    margin-bottom: 22px;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 13px;
+    color: #8e9bb0;
+    font-size: 13px;
+}
+
+.footer-links a {
+    color: #8e9bb0;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #398bff;
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.footer-bottom p,
+.footer-bottom span {
+    color: #718096;
+    font-size: 12px;
+}
+
+/* MOBILE FOOTER */
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* NEXORA PREMIUM TYPOGRAPHY & SPACING */
+
+body {
+    font-size: 15px;
+    line-height: 1.7;
+    letter-spacing: 0.2px;
+}
+
+h1, h2, h3, h4 {
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+}
+
+h1 {
+    font-weight: 800;
+}
+
+h2 {
+    font-weight: 700;
+}
+
+h3 {
+    font-weight: 650;
+}
+
+p {
+    line-height: 1.8;
+}
+
+section {
+    padding-top: 90px;
+    padding-bottom: 90px;
+}
+
+/* PREMIUM TEXT SELECTION */
+
+::selection {
+    background: var(--blue);
+    color: var(--white);
+}
+
+/* NEXORA PREMIUM HERO TYPOGRAPHY */
+
+.hero {
+    text-align: center;
+    padding: 130px 9% 120px;
+}
+
+.hero .eyebrow {
+    color: #70b5ff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+}
+
+.hero h1 {
+    max-width: 1000px;
+    margin: 0 auto 25px;
+    color: #ffffff;
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -2.5px;
+}
+
+.hero h1 span {
+    display: block;
+    background: linear-gradient(90deg, #398bff, #70b5ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero .hero-description {
+    max-width: 680px;
+    margin: 0 auto 35px;
+    color: #9baac0;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.9;
+    letter-spacing: 0.3px;
+}
+
+@media (max-width: 600px) {
+    .hero {
+        padding: 90px 6% 85px;
+    }
+
+    .hero h1 {
+    max-width: 1050px;
+    font-size: clamp(48px, 7vw, 90px);
+    font-weight: 850;
+    line-height: 1.08;
+    letter-spacing: -3.5px;
+    margin: 0 auto 30px;
+    text-shadow: 0 5px 35px rgba(57, 139, 255, 0.12);
+}
+
+.hero h1 span {
+    display: block;
+    background: linear-gradient(
+        90deg,
+        #398bff,
+        #70b5ff,
+        #a5d4ff
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+    .hero .hero-description {
+        font-size: 14px;
+    }
+}
+
+.hero .hero-description {
+    max-width: 700px;
+    color: #a8b6ca;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 2;
+    letter-spacing: 0.35px;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+.hero .eyebrow {
+    display: inline-block;
+    color: #70b5ff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4.5px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    padding: 10px 18px;
+    border: 1px solid rgba(112, 181, 255, 0.25);
+    border-radius: 50px;
+    background: rgba(57, 139, 255, 0.07);
+    box-shadow: 0 0 20px rgba(57, 139, 255, 0.08);
+}
+
+/* ABOUT TECHNOLOGY SECTION */
+
+.about-technology {
+    position: relative;
+    background:
+        radial-gradient(
+            ellipse at 15% 50%,
+            rgba(57, 139, 255, 0.10),
+            transparent 55%
+        ),
+        linear-gradient(180deg, #0b1220, #070b14);
+    border-top: 1px solid rgba(57, 139, 255, 0.15);
+}
+
+/* SERVICES CLOSING BANNER */
+
+.services-banner {
+    position: relative;
+    padding: 120px 10%;
+    text-align: center;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at 50% 50%,
+            rgba(57, 139, 255, 0.22),
+            transparent 65%
+        ),
+        linear-gradient(135deg, #101d32, #080e19);
+    border-top: 1px solid rgba(57, 139, 255, 0.2);
+}
+
+.services-banner .eyebrow {
+    color: #70b5ff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.services-banner h2 {
+    max-width: 850px;
+    margin: 0 auto 38px;
+    color: #ffffff;
+    font-size: clamp(34px, 4.5vw, 56px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.8px;
+    text-shadow: 0 5px 25px rgba(57, 139, 255, 0.2);
+}
+
+.services-banner .primary-button {
+    margin-top: 5px;
 }
